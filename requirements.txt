@@ -1,0 +1,8 @@
+pypdf==5.1.0
+requests==2.32.3
+pinecone==5.4.2
+google-genai==0.3.0
+python-dotenv==1.0.1
+fastapi==0.115.6
+uvicorn==0.34.0
+python-multipart==0.0.20
