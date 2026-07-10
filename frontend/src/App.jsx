@@ -58,11 +58,15 @@ function App() {
   return (
     <div className="app">
       <aside className="sidebar">
-        <h2>TW RAG</h2>
-        <p className="subtitle">Jina + Pinecone + Gemini</p>
+        <div className="brand">
+          <span className="brand-mark" aria-hidden="true" />
+          <h2>TW RAG</h2>
+        </div>
+        <p className="subtitle">Jina · Pinecone · Gemini</p>
 
-        <label className="upload-btn">
-          {ingesting ? "Ingesting..." : "Upload PDF"}
+        <label className={`upload-btn ${ingesting ? "is-busy" : ""}`}>
+          <span className={`upload-spinner ${ingesting ? "spin" : ""}`} aria-hidden="true" />
+          {ingesting ? "Ingesting…" : "Upload PDF"}
           <input
             ref={fileInputRef}
             type="file"
@@ -72,7 +76,7 @@ function App() {
             hidden
           />
         </label>
-        {status && <p className="status">{status}</p>}
+        {status && <p className="status status-in">{status}</p>}
       </aside>
 
       <main className="chat">
@@ -81,11 +85,17 @@ function App() {
             <div className="empty">Upload a PDF, then ask a question below.</div>
           )}
           {messages.map((m, i) => (
-            <div key={i} className={`bubble ${m.role}`}>
+            <div key={i} className={`bubble ${m.role} bubble-in`}>
               {m.content}
             </div>
           ))}
-          {asking && <div className="bubble assistant">Thinking...</div>}
+          {asking && (
+            <div className="bubble assistant bubble-in thinking">
+              <span className="dot" />
+              <span className="dot" />
+              <span className="dot" />
+            </div>
+          )}
         </div>
 
         <form className="input-row" onSubmit={handleAsk}>
